@@ -30,17 +30,19 @@ async function main() {
 
   const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
-  const prompt = `Generate an image I can use as my background image for my webex, or other online meetings.
-    I want it to be epic, I want it to have my name in a neon light at the top of the window that says 'Adrian Iskandar',
-    my name should be written in cursive style or a cool font, Adrian in blue and Iskandar in dark purple,
-    also the apple logo bellow my name, smaller but visible and glowing as well, it must look like a real office but epic!
-    must be a Luxury interior in sci-fi building, a computer screen in the back with some animation like the matrix,
-    floating close to the ceiling but below my name and apple logo.
-    An ultra detailed office room, with some anime pictures and heroes hanging on the walls on both sides,
-    like goku with white hair ultra instinct tranformation, ironman, batman
-    and another one with Sung Jingwoo, the protagonist of solo leveling.
-    Also add a window with an ultra-realistic view of a futuristic city with some sky scrappers and jungle and a waterfall.
-    my name and apple logo should be at the center top of the window floating `;
+  const prompt = `An epic and ultra-detailed 16:9 aspect ratio image for a video call background.
+    The image is a luxury sci-fi office interior. At the top of a large window, centered and in one line,
+    is the name 'Adrian Iskandar' in a neon cursive or cool font. The word 'Adrian' is blue neon and 'Iskandar'
+    is dark purple neon. A smaller, glowing Apple logo is positioned below the name. In the background,
+    a floating computer screen, with a Matrix-like animation is close to the ceiling.
+    Just the floating semi transparent screen no laptop or computer should show.
+    The office walls have a sense of depth and are decorated with anime and superhero pictures,
+    specifically, give me 4 different pictures, don't combine the heroes in the same picture.
+    The first picture must be Goku in Ultra Instinct transformation, the second picture shoudl show Ironman,
+    the third picture should show Batman, and last picture with the ninja turtles.
+    The window provides an ultra-realistic view of a futuristic city with skyscrapers, a jungle, and a waterfall.
+    The central area of the room is kept simple and empty to accommodate a person's face during a video call,
+    with all the detailed elements placed on the top and sides of the image.`;
 
   const response = await ai.models.generateImages({
     model: "imagen-4.0-generate-001",
