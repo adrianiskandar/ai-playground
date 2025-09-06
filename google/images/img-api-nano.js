@@ -44,23 +44,28 @@ async function main() {
     The central area of the room is kept simple and empty to accommodate a person's face during a video call,
     with all the detailed elements placed on the top and sides of the image.`;
 
-  const response = await ai.models.generateImages({
-    model: "imagen-4.0-generate-001",
-    prompt,
-    config: {
+  const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash-image-preview",
+    contents: prompt,
+    generationConfig: {
       aspectRatio: "16:9",
       numberOfImages: 1,
+      // sampleImageSize: "2K",
     },
   });
 
-  for (const generatedImage of response.generatedImages) {
-    let imgBytes = generatedImage.image.imageBytes;
-    const buffer = Buffer.from(imgBytes, "base64");
-    const randomHash = generateRandomHash();
-    const filename = `gemini-image-${randomHash}.png`;
-    const filepath = path.join("google", "images", filename);
-    fs.writeFileSync(filepath, buffer);
-    console.log(`Image saved as ${filepath}`);
+  for (const part of response.candidates[0].content.parts) {
+    if (part.text) {
+      console.log(part.text);
+    } else if (part.inlineData) {
+      const imageData = part.inlineData.data;
+      const buffer = Buffer.from(imageData, "base64");
+      const randomHash = generateRandomHash();
+      const filename = `gemini-image-${randomHash}.png`;
+      const filepath = path.join("google", "images", filename);
+      fs.writeFileSync(filepath, buffer);
+      console.log(`Image saved as ${filepath}`);
+    }
   }
 }
 
