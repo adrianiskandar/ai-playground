@@ -32,35 +32,33 @@ async function main() {
 
   const prompt = `Generate an image I can use as my background image for my webex, or other online meetings.
     I want it to be epic, I want it to have my name in a neon light at the top of the window that says 'Adrian Iskandar',
-   my name shoudl be written in cursive style or a cool font, Adrian in blue and Iskandar in dark purple,
-   also the apple logo bellow my name, smaller but visible and glowing as well, it must look like a real office but epic!
-   Luxury interior in sci-fi building, a computer screen in the back with some animation like the matrix, floating close to the ceiling but below my name and apple logo
-  ultra detailed, with some anime pictures and heroes, like goku with white hair ultra instinct tranformation, ironman, batman
-  and another one with Sung Jingwoo, the protagonist of solo leveling.
-  Also add a window with an ultra-realistic view of a futuristic city with some sky scrappers and jungle and a waterfall.
-  my name and apple logo should be at the center top of the window floating `;
+    my name should be written in cursive style or a cool font, Adrian in blue and Iskandar in dark purple,
+    also the apple logo bellow my name, smaller but visible and glowing as well, it must look like a real office but epic!
+    must be a Luxury interior in sci-fi building, a computer screen in the back with some animation like the matrix,
+    floating close to the ceiling but below my name and apple logo.
+    An ultra detailed office room, with some anime pictures and heroes hanging on the walls on both sides,
+    like goku with white hair ultra instinct tranformation, ironman, batman
+    and another one with Sung Jingwoo, the protagonist of solo leveling.
+    Also add a window with an ultra-realistic view of a futuristic city with some sky scrappers and jungle and a waterfall.
+    my name and apple logo should be at the center top of the window floating `;
 
-  const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash-image-preview",
-    contents: prompt,
-    generationConfig: {
+  const response = await ai.models.generateImages({
+    model: "imagen-4.0-generate-001",
+    prompt,
+    config: {
       aspectRatio: "16:9",
       numberOfImages: 1,
-      // sampleImageSize: "2K",
     },
   });
-  for (const part of response.candidates[0].content.parts) {
-    if (part.text) {
-      console.log(part.text);
-    } else if (part.inlineData) {
-      const imageData = part.inlineData.data;
-      const buffer = Buffer.from(imageData, "base64");
-      const randomHash = generateRandomHash();
-      const filename = `gemini-image-${randomHash}.png`;
-      const filepath = path.join("google", "images", filename);
-      fs.writeFileSync(filepath, buffer);
-      console.log(`Image saved as ${filepath}`);
-    }
+
+  for (const generatedImage of response.generatedImages) {
+    let imgBytes = generatedImage.image.imageBytes;
+    const buffer = Buffer.from(imgBytes, "base64");
+    const randomHash = generateRandomHash();
+    const filename = `gemini-image-${randomHash}.png`;
+    const filepath = path.join("google", "images", filename);
+    fs.writeFileSync(filepath, buffer);
+    console.log(`Image saved as ${filepath}`);
   }
 }
 
