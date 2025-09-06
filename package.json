@@ -1,0 +1,26 @@
+{
+  "name": "ai-playground",
+  "version": "1.0.0",
+  "description": "just playing with AI",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianiskandar/ai-playground.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/adrianiskandar/ai-playground/issues"
+  },
+  "homepage": "https://github.com/adrianiskandar/ai-playground#readme",
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "@google/genai": "^1.17.0"
+  }
+}
