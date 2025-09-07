@@ -30,7 +30,7 @@ async function main() {
 
   const ai = new GoogleGenAI({ apiKey: GEMINI_API_KEY });
 
-  const prompt = `An epic and ultra-detailed 16:9 aspect ratio image for a video call background.
+  const prompt = `Generate an epic and ultra-detailed 16:9 aspect ratio image for a video call background.
     The image is a luxury sci-fi office interior. At the top of a large window, centered and in one line,
     is the name 'Adrian Iskandar' in a neon cursive or cool font. The word 'Adrian' is blue neon and 'Iskandar'
     is dark purple neon. A smaller, glowing Apple logo is positioned below the name. In the background,
